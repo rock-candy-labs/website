@@ -1,0 +1,21 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import { groups, pages } from '../../lib/docs';
+import { install, link } from '../../lib/site';
+
+const all = pages();
+const start = ['what-is', 'install', 'first-task'].map((slug) => all.find((p) => p.slug === slug)!);
+---
+<Docs title="Rock Candy docs" lead="How to install Rock Candy, run your first task, and use each part of it.">
+  <ol class="starts">
+    {start.map((p, i) => <li><a href={link(`docs/${p.slug}/`)}><span class="n">{i + 1}</span><b>{p.title}</b><span>{p.lead}</span></a></li>)}
+  </ol>
+  <h2>Install in one line</h2>
+  <div class="rc-command"><code tabindex="0">{install}</code><button type="button" data-copy>Copy</button></div>
+  {groups.slice(1).map((group) => (
+    <>
+      <h2>{group}</h2>
+      <ul class="index">{all.filter((p) => p.group === group).map((p) => <li><a href={link(`docs/${p.slug}/`)}><b>{p.title}</b><span>{p.lead}</span></a></li>)}</ul>
+    </>
+  ))}
+</Docs>

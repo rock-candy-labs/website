@@ -1,0 +1,19 @@
+---
+import { media, size, type Media } from '../lib/media';
+import { link } from '../lib/site';
+
+interface Props { name: keyof typeof media; eager?: boolean; class?: string }
+const { name, eager, class: className } = Astro.props;
+const item: Media = media[name];
+const { width, height } = size(item.src);
+---
+<figure class:list={['media', className]} data-media={name}>
+  {item.video ? (
+    <video controls preload="none" poster={link(item.src)} width={width} height={height}>
+      <source src={link(item.video.src)} type="video/mp4" />
+      <track kind="captions" src={link(item.video.captions)} srclang="en" label="English" default />
+    </video>
+  ) : (
+    <a href={link(item.src)} aria-label={`${item.alt} Opens the picture at full size.`}><img src={link(item.src)} alt="" width={width} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" /></a>
+  )}
+</figure>

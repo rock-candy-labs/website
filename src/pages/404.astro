@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { link } from '../lib/site';
+---
+<Base title="Page not found · Rock Candy" description="This page does not exist.">
+  <section class="w lost">
+    <h1>This page does not exist</h1>
+    <p>The address may have changed. Start again from the <a href={link()}>home page</a> or the <a href={link('docs/')}>docs</a>.</p>
+  </section>
+</Base>

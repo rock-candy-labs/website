@@ -1,0 +1,79 @@
+---
+import Base from './Base.astro';
+import { groups, pages, report, type Page } from '../lib/docs';
+import { link } from '../lib/site';
+
+interface Props { page?: Page; title: string; lead: string }
+const { page, title, lead } = Astro.props;
+const all = pages();
+const at = page ? all.indexOf(page) : -1;
+const before = at > 0 ? all[at - 1] : undefined;
+const after = all[at + 1];
+const related = (page?.related ?? []).map((slug) => all.find((p) => p.slug === slug)!);
+const toc = page?.headings ?? [];
+const path = (p: Page) => link(`docs/${p.slug}/`);
+---
+<Base title={page ? `${title} · Rock Candy docs` : 'Rock Candy docs'} description={lead} section="docs">
+  <div class="w docs">
+    <details class="menu" open>
+      <summary>{page ? `${page.group}: ${page.title}` : 'All pages'}</summary>
+      <nav class="rc-docnav" aria-label="Documentation">
+        {groups.map((group) => (
+          <h2>{group}</h2>
+          <ul>{all.filter((p) => p.group === group).map((p) => <li><a href={path(p)} aria-current={p === page ? 'page' : undefined}>{p.title}</a></li>)}</ul>
+        ))}
+      </nav>
+    </details>
+    <script is:inline>if (matchMedia('(max-width:1000px)').matches) document.querySelector('.menu').open = false;</script>
+
+    <article class="rc-prose">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href={link('docs/')}>Docs</a>{page && <><span aria-hidden="true">/</span><span>{page.group}</span></>}
+      </nav>
+      <h1>{title}</h1>
+      <p class="rc-lead">{lead}</p>
+      {toc.length > 1 && (
+        <details class="toc-top">
+          <summary>On this page</summary>
+          <ul>{toc.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ul>
+        </details>
+      )}
+      {page?.draft && <div class="rc-note draft" role="note"><p>This page is being rewritten.</p><p>What it says is correct for this version, but it is still the short text of the old guide.</p></div>}
+      <slot />
+
+      {related.length > 0 && (
+        <section class="related" aria-labelledby="related">
+          <h2 id="related">Related</h2>
+          <ul>{related.map((p) => <li><a href={path(p)}><b>{p.title}</b><span>{p.lead}</span></a></li>)}</ul>
+        </section>
+      )}
+      {page && (
+        <nav class="turn" aria-label="Previous and next page">
+          {before && <a href={path(before)} rel="prev"><small>Previous</small>{before.title}</a>}
+          {after && <a class="next" href={path(after)} rel="next"><small>Next</small>{after.title}</a>}
+        </nav>
+      )}
+      {page && <p class="note"><a href={report(page)}>Report a problem with this page</a></p>}
+    </article>
+
+    {toc.length > 1 && (
+      <nav class="toc" aria-labelledby="toc">
+        <h2 id="toc">On this page</h2>
+        <ul>{toc.map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ul>
+      </nav>
+    )}
+  </div>
+  <script>
+    // The section being read is marked in "On this page".
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.toc a')];
+    const targets = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))!);
+    const mark = () => {
+      const line = innerHeight * 0.25;
+      let at = 0;
+      targets.forEach((t, i) => { if (t.getBoundingClientRect().top < line) at = i; });
+      if (innerHeight + scrollY >= document.body.scrollHeight - 4) at = targets.length - 1;
+      links.forEach((a, i) => (i === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    };
+    if (links.length) { addEventListener('scroll', mark, { passive: true }); mark(); }
+  </script>
+</Base>

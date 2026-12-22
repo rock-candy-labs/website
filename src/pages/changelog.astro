@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { repo } from '../lib/site';
+
+// Written here by hand: the release notes on GitHub only link the commits.
+const releases = [
+  {
+    version: 'v0.2.0', date: '21 December 2026', title: 'A look of its own',
+    items: [
+      'The interface shows the ( rock candy ) badge, new colors and the same marks as this site: ○ ◐ ● for knowledge, » ? ! ✓ for work.',
+      'The colors muted, waiting, warning, error and done replace soft, yellow, orange, red and green. The old names still work.',
+      'The name and logo are left out of the MIT license.',
+    ],
+  },
+  {
+    version: 'v0.1.0', date: '21 December 2026', title: 'The first release',
+    groups: [
+      ['Workspaces and tasks', ['Workspaces that group the repositories, documents, instructions and tools of a product.', 'Tasks with a worktree and a branch in every project they touch, planned, executed or both.', 'The state of each task read from git, and a warning when a task may affect another workspace.']],
+      ['Agents', ['Claude Code and Codex inside Rock Candy, several at once: ctrl+] comes back, ctrl+\\ switches, and a sound when one stops.', 'Named conversations, kept until you remove them.', 'A preview of the command, request and context before an agent opens.']],
+      ['Knowledge', ['Short knowledge bases for each project and workspace, marked when the code moved on.', 'Learnings suggested by agents and kept once you approve them.', 'Repositories an agent finds the code depends on, suggested for the workspace.']],
+      ['Everything else', ['Tools and skills for Claude Code and Codex.', 'Documents and diagrams read inside Rock Candy, and links opened in the browser.', 'Sync through your own private git repository, and workspaces shared as one file.', 'Search with /, the mouse, themes, and every key listed with ?.']],
+    ],
+  },
+] as const;
+---
+<Base title="Changelog · Rock Candy" description="What changed in each version of Rock Candy." section="changelog">
+  <div class="w changelog">
+    <h1>Changelog</h1>
+    <p class="rc-lead">What changed in each version. To update, run the install command again.</p>
+    {releases.map((r) => (
+      <section aria-labelledby={r.version}>
+        <div class="when"><h2 id={r.version}><a href={`${repo}/releases/tag/${r.version}`}>{r.version}</a></h2><p>{r.date}</p></div>
+        <div class="what">
+          <h3>{r.title}</h3>
+          {'items' in r && <ul>{r.items.map((i) => <li>{i}</li>)}</ul>}
+          {'groups' in r && r.groups.map(([name, items]) => <><h4>{name}</h4><ul>{items.map((i) => <li>{i}</li>)}</ul></>)}
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>
