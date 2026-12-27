@@ -2,6 +2,7 @@
 import '../styles/tokens.css';
 import '../styles/components.css';
 import '../styles/site.css';
+import { latest } from '../lib/releases';
 import { link, repo } from '../lib/site';
 
 interface Props { title: string; description: string; section?: 'docs' | 'changelog'; dark?: boolean }
@@ -41,6 +42,7 @@ const current = (s: string) => (section === s ? 'true' : undefined);
       <div class="w">
         <header class="rc-header">
           <a href={link()} aria-label="Rock Candy, home"><img class="rc-logo-light" src={link('lockup-light.svg')} alt="" /><img class="rc-logo-dark" src={link('lockup-dark.svg')} alt="" /></a>
+          <a class="version" href={link(`changelog/#${latest}`)} aria-label={`Latest version: ${latest}`}>{latest}</a>
           <nav aria-label="Site">
             <a href={link('docs/')} aria-current={current('docs')}>Docs</a>
             <a class="wide" href={link('changelog/')} aria-current={current('changelog')}>Changelog</a>
