@@ -5,7 +5,7 @@ import { repo } from '../lib/site';
 // Written here by hand: the release notes on GitHub only link the commits.
 const releases = [
   {
-    // Before publishing: the date of the release, which also turns the link on.
+    // The date goes here when the release is out.
     version: 'v0.3.0', date: '', title: 'Any agent',
     items: [
       'Grok Build, OpenCode, Antigravity and Gemini CLI open from Rock Candy, besides Claude Code and Codex. Press b on the home screen, or run rock-candy agent add, to add any other program that runs in a terminal.',
@@ -39,7 +39,7 @@ const releases = [
     <p class="rc-lead">What changed in each version. To update, run the install command again.</p>
     {releases.map((r) => (
       <section aria-labelledby={r.version}>
-        <div class="when"><h2 id={r.version}>{r.date ? <a href={`${repo}/releases/tag/${r.version}`}>{r.version}</a> : r.version}</h2><p>{r.date}</p></div>
+        <div class="when"><h2 id={r.version}><a href={`${repo}/releases/tag/${r.version}`}>{r.version}</a></h2>{r.date && <p>{r.date}</p>}</div>
         <div class="what">
           <h3>{r.title}</h3>
           {'items' in r && <ul>{r.items.map((i) => <li>{i}</li>)}</ul>}
