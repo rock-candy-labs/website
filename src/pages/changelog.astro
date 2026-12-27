@@ -5,6 +5,12 @@ import { repo } from '../lib/site';
 // Written here by hand: the release notes on GitHub only link the commits.
 const releases = [
   {
+    version: 'v0.3.1', date: '27 December 2026', title: 'Safer exports',
+    items: [
+      'An exported workspace no longer has the setup commands of its projects. Files exported with earlier versions may have them, so check those for passwords before you share them.',
+    ],
+  },
+  {
     version: 'v0.3.0', date: '27 December 2026', title: 'Any agent',
     items: [
       'Grok Build, OpenCode, Antigravity and Gemini CLI open from Rock Candy, besides Claude Code and Codex. Press b on the home screen, or run rock-candy agent add, to add any other program that runs in a terminal.',

@@ -19,12 +19,12 @@ rock-candy workspace export library library.zip
 | Included | Left out |
 |---|---|
 | Tasks, documents, links, instructions and tools of the workspace | Global instructions, tools and learnings |
-| Knowledge and learnings of the workspace and its projects | The repositories: only their git addresses go |
-| The setup command of each project | Hidden files, conversations, agents' notes and the agents you added |
+| Knowledge and learnings of the workspace and its projects | The repositories themselves, and the setup commands of the projects |
+| The name and git address of each project | Hidden files, conversations, agents' notes and the agents you added |
 
 > Review the file before you send it.
 >
-> Look for private data in documents, tools, tasks and setup commands.
+> Look for private data in documents, tools and tasks.
 
 A project without a git address cannot be cloned by the other person. The export names those projects.
 
@@ -42,4 +42,4 @@ If you already have a workspace with that name, add `--name` with another one.
 
 > Review instructions, prompts and scripts before you use them.
 >
-> Agents follow them on your machine. Setup commands are removed on import, so none runs by itself. Set your own if a project needs one.
+> Agents follow them on your machine. Projects come without a setup command: set your own if one needs it.
