@@ -2,12 +2,54 @@
 title: Workspaces and projects
 group: Guides
 order: 1
-lead: Register repositories and group the ones of one product in a workspace.
-draft: true
+lead: Register repositories, and group the ones of one product in a workspace.
+related: [knowledge, tasks, documents]
 ---
 
-1. Press `p` to register projects. A folder with several repositories inside registers them all. Press `n` to create a workspace.
-2. Open the workspace and press `p` to add projects, pressing enter on each one (or `r` there to register a new one straight into it), then `l` for documents and links.
-3. Press `/` on any list to search it. Enter opens the selected match. The mouse works too: a click selects, a click on the selected item opens it, and the wheel moves through lists and texts. Hold shift to select text in the terminal, or set `ROCK_CANDY_MOUSE=off`. Press `m` on a task, project, conversation or running agent to move it in its list with the arrows; enter keeps the place and esc puts it back. New ones come first, and the order is synced, except for running agents.
-4. Open each project and build its knowledge base, then build the workspace's.
-5. Press `n` in the workspace, or `c` on the home screen, to create a task. Add its projects with `p` and choose how to run it.
+## Register projects
+
+A project is a git repository. Press `p` on the home screen and type one of these:
+
+- **A repository's folder:** Rock Candy uses it where it is.
+- **A folder with several repositories:** registers them all at once.
+- **A git address:** clones it into `~/.rock-candy/repos`.
+
+A project is registered once, and can be in several workspaces.
+
+## Create a workspace
+
+A workspace is one product. Press `n` on the home screen, and give it a name and a few words about what the product does. Agents read that description.
+
+Open the workspace and press `p` to add projects: `enter` adds the selected one, and `r` registers a new one straight into the workspace.
+
+![](media:workspace)
+
+## What to do next
+
+1. Build [the knowledge](../knowledge/) of each project, then the workspace's.
+2. Press `l` to add [documents and links](../documents/).
+3. Press `e` to write [instructions](../instructions/).
+4. Press `n` to create [a task](../tasks/).
+
+## Find and order things
+
+Press `/` to search the screen's lists, and `enter` to open the selected match.
+
+Press `m` on a task, project, conversation or running agent to move it with the arrows. `enter` keeps the place, and `esc` puts it back. The order is [synced](../sync/), except for running agents.
+
+The mouse works too: a click selects, a click on the selected item opens it, and the wheel scrolls. Hold shift to select text in the terminal, or set `ROCK_CANDY_MOUSE=off`.
+
+## Rename and remove
+
+- **Rename:** press `c` in a workspace or project. Only the name changes: its id, used in commands and folders, stays.
+- **Take a project out of a workspace:** press `d` on it there. It stays registered.
+- **Unregister a project:** press `d` on it on the home screen. It deletes the project's knowledge and keeps the repository. Take it out of its workspaces first.
+- **Delete a workspace:** press `d` on it. It deletes the workspace's tasks, documents, tools and knowledge, and keeps the repositories. Archive its open tasks first.
+
+## From the command line
+
+```sh
+rock-candy project add ~/code/library
+rock-candy workspace add Library --description "Book search and loans"
+rock-candy workspace attach library loans-service web-app
+```

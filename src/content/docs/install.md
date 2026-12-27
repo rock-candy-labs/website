@@ -10,7 +10,7 @@ related: [first-task, files]
 
 - Linux or macOS.
 - [git](https://git-scm.com).
-- [Claude Code](https://claude.com/claude-code) or [Codex](https://github.com/openai/codex), installed and signed in. Rock Candy opens them with your own account.
+- An agent that runs in a terminal, installed and signed in, such as [Claude Code](https://claude.com/claude-code) or [Codex](https://github.com/openai/codex). See [the others](../agents/#using-any-agent). Rock Candy opens it with your own account.
 
 ## Install
 
@@ -43,6 +43,7 @@ Run the install command again. A Rock Candy that is open keeps running, and the 
 ## What it changes on your machine
 
 - Its data lives in `~/.rock-candy`, and temporary checkouts in `/tmp/rock-candy`.
+- `~/.rock-candy` also holds copies of conversations with Claude Code, and notes from other agents, so that [another agent can continue](../agents/#changing-agents). They are never synced or exported.
 - Tasks add worktrees and `task/<name>` branches to your repositories. Archiving a task keeps the branches and unsaved changes.
 - It changes Claude Code's and Codex's settings only if you accept its offer to stop the "do you trust this folder?" questions. `rock-candy trust off` undoes it. See [trusted folders](../trust/).
 - Agents run with your own accounts, settings and permissions.

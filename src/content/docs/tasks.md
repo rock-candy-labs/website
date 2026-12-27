@@ -26,7 +26,9 @@ Press `ctrl+s` to save. The task opens. Press `p` to add the projects it touches
 | Plan and execute | Writes the plan and works on it. |
 | Execute | Goes straight to work, following `plan.md` if it exists. |
 | Just open | Gets the same context and waits for you. |
-| Resume the last conversation | Continues where you left off, with the context brought up to date. It appears once the task was opened. |
+| Resume the last conversation | Continues where you left off, with the same agent and the context brought up to date. It appears once the task was opened, if the agent has a way to resume. |
+| Continue with another agent | Takes the work to a different agent. It appears once there is a conversation, or notes, to take. See [changing agents](../agents/#changing-agents). |
+| Resume the earlier conversation | Goes back to the agent you had before changing. |
 
 > You can edit the plan before executing.
 >
@@ -66,7 +68,7 @@ While an agent is open on a task, it also shows <span class="rc-state">agent wor
 
 If a task changes a project that another workspace also uses, the task shows a possible impact. Choose one:
 
-- **Analyze:** a read-only agent looks at the change in the background.
+- **Analyze:** a read-only agent looks at the change in the background. It needs Claude Code or Codex.
 - **Signal:** the other workspace gets a notice under Needs you.
 - **Ignore.**
 
@@ -81,7 +83,8 @@ If a task changes a project that another workspace also uses, the task shows a p
 ```sh
 rock-candy task add library "Raise the loan limit to 5" --project loans-service --project web-app
 rock-candy task start library raise-the-loan-limit-to-5 --mode plan
+rock-candy task continue library raise-the-loan-limit-to-5 --agent codex
 rock-candy task recent
 ```
 
-`rock-candy help` lists every task command.
+See [every task command](../commands/#tasks).

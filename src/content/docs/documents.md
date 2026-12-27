@@ -2,12 +2,51 @@
 title: Documents and links
 group: Guides
 order: 8
-lead: Read documents, bases and diagrams without leaving the terminal.
-draft: true
+lead: Give agents your documents, and read them without leaving the terminal.
+related: [workspaces, knowledge, files]
 ---
 
-Enter on a link opens it in the default browser (`open` on macOS, `xdg-open` on Linux). Press enter on a document, a knowledge base or a project's docs to read them inside Rock Candy: markdown is formatted, `/` searches the text and `n` goes to the next match, `o` opens the document's mermaid diagrams in the browser, which draws them (only the drawing library comes from the internet), and `e` opens the file in your editor: `ROCK_CANDY_EDITOR`, otherwise `VISUAL` or `EDITOR`, otherwise nano, vim or vi. A graphical editor needs to wait for the file to close, as in `ROCK_CANDY_EDITOR="code --wait"`. Folders open as lists, without going above the folder that was opened. An agent updating a base may rewrite your edits there, so teach rules as learnings instead.
+## Add documents and links
 
-Press `l` in a workspace to add a link, one file, or several at once. Several at once lists a folder: mark documents and repositories with space, or filter with `/` and press `a` to mark every match, move between folders with enter, then press `s`. Documents are added to the workspace and repositories become its projects. A document whose name is taken gets its folder's name in front, as in `sub-README.md`.
+Press `l` in a workspace, then choose:
 
-Added documents are copied to the workspace's `docs` folder, and the copy is refreshed from the original on sync and export, so edit the original while it exists. Any other file in that folder, including those written by an agent, shows up by itself.
+- **A link:** a web address, such as a card or a page.
+- **One file:** copied into the workspace.
+- **Several at once:** pick files and repositories from a folder. Documents join the workspace, and repositories become its projects.
+
+To pick several, press `space` on each one, or filter with `/` and press `a` to select all shown. `enter` opens a folder, and `s` adds what you selected.
+
+Agents receive the list of documents and links in every session of the workspace.
+
+## Which copy to edit
+
+Rock Candy keeps a copy in the workspace's `docs` folder, and refreshes it from the original when you [sync](../sync/) or [export](../share/).
+
+> Edit the original while it exists.
+>
+> Changes made in the copy are replaced by the original.
+
+Any other file in that folder shows up by itself, including documents an agent wrote.
+
+## Read inside Rock Candy
+
+Press `enter` on a document, a knowledge base or a project's documentation. Markdown is formatted, and folders open as lists.
+
+| Key | What it does |
+|---|---|
+| `/` | Searches the text. |
+| `n` | Goes to the next match. |
+| `e` | Opens the file in your editor. |
+| `o` | Opens its Mermaid diagrams in the browser. The drawing library comes from the internet. |
+
+`enter` on a link opens it in your default browser.
+
+## Choose your editor
+
+Rock Candy uses `ROCK_CANDY_EDITOR`, then `VISUAL`, then `EDITOR`. Without them, it looks for nano, vim or vi.
+
+A graphical editor needs to wait for the file to close:
+
+```sh
+export ROCK_CANDY_EDITOR="code --wait"
+```

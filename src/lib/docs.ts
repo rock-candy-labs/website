@@ -105,7 +105,7 @@ function render(markdown: string, headings: Heading[]) {
         table = true; // a mark such as ? is not a key here
         const row = (cells: Tokens.TableCell[], tag: string) =>
           `<tr>${cells.map((c) => `<${tag}>${this.parser.parseInline(c.tokens)}</${tag}>`).join('')}</tr>`;
-        const html = `<div class="rc-scroll" tabindex="0" role="region" aria-label="${escape(`Table: ${token.header.map((c) => c.text.replace(/<[^>]+>|`/g, '')).join(', ')}`)}"><table class="rc-table"><thead>${row(token.header, 'th')}</thead><tbody>${token.rows.map((r) => row(r, 'td')).join('')}</tbody></table></div>`;
+        const html = `<div class="rc-scroll" tabindex="0" role="region" aria-label="${escape(`Table: ${[headings.at(-1)?.text, ...token.header.map((c) => c.text.replace(/<[^>]+>|`/g, ''))].filter(Boolean).join(', ')}`)}"><table class="rc-table"><thead>${row(token.header, 'th')}</thead><tbody>${token.rows.map((r) => row(r, 'td')).join('')}</tbody></table></div>`;
         table = false;
         return html;
       },

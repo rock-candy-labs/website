@@ -8,7 +8,7 @@ related: [tasks, knowledge, agents]
 
 ## Before you start
 
-- [Install Rock Candy](../install/), and have Claude Code or Codex signed in.
+- [Install Rock Candy](../install/), and have an agent signed in, such as Claude Code or Codex. [Any agent](../agents/#using-any-agent) that runs in a terminal works.
 - Have one or more git repositories on your machine.
 
 The pictures show Library, a fictional product with four repositories: an app, and services for sign-in, the catalog of books and loans.

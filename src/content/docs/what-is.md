@@ -2,7 +2,7 @@
 title: What is Rock Candy
 group: Get started
 order: 1
-lead: A terminal workbench that gives Claude Code and Codex the context of your whole product, and keeps what you teach them.
+lead: A terminal workbench that gives any agent the context of your whole product, and keeps what you teach them.
 related: [install, first-task, knowledge]
 ---
 
@@ -16,10 +16,11 @@ A coding agent starts every session knowing nothing about your product. It reads
 - **It keeps what you teach.** When you correct an agent, it suggests a learning. Once you approve it, every session after reads it.
 - **It runs a task across repositories.** A task gets its own branch in every repository it touches, so tasks never share a working folder.
 - **It runs several agents at once.** They work inside Rock Candy, each in a terminal of its own, while you do something else.
+- **It works with any agent that runs in a terminal.** You can also [take the work to another agent](../agents/#changing-agents).
 
 ## What it does not do
 
-- It does not replace Claude Code or Codex. It opens them, with your own accounts, settings and permissions.
+- It does not replace your agents, such as Claude Code or Codex. It opens them, with your own accounts, settings and permissions.
 - It has no server, no account and no telemetry. Everything it keeps is a file in `~/.rock-candy`.
 - It runs on Linux and macOS, not on Windows.
 
