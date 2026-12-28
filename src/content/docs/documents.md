@@ -6,9 +6,17 @@ lead: Give agents your documents, and read them without leaving the terminal.
 related: [workspaces, knowledge, files]
 ---
 
+## Write a new document
+
+A workspace can hold ideas before there is any project. Press `l` in it, choose **A new document** and type a title.
+
+Rock Candy creates a Markdown file in the workspace's `docs` folder, with the title as its heading, and opens it in [your editor](#choose-your-editor). The file is named after the title, and gets a number when that name is taken, so nothing is replaced.
+
+Write as many as you want, in any format. Rename them, or move them into subfolders of `docs`, as you prefer. To change one later, press `enter` on it, then `e`.
+
 ## Add documents and links
 
-Press `l` in a workspace, then choose:
+To bring in something that already exists, press `l` in a workspace, then choose:
 
 - **A link:** a web address, such as a card or a page.
 - **One file:** copied into the workspace.
@@ -20,13 +28,13 @@ Agents receive the list of documents and links in every session of the workspace
 
 ## Which copy to edit
 
-Rock Candy keeps a copy in the workspace's `docs` folder, and refreshes it from the original when you [sync](../sync/) or [export](../share/).
+Rock Candy keeps a copy of each file you add in the workspace's `docs` folder, and refreshes it from the original when you [sync](../sync/) or [export](../share/).
 
 > Edit the original while it exists.
 >
 > Changes made in the copy are replaced by the original.
 
-Any other file in that folder shows up by itself, including documents an agent wrote.
+Any other file in that folder shows up by itself, including documents you wrote in Rock Candy and those an agent wrote. They have no original, so edit them there.
 
 ## Read inside Rock Candy
 

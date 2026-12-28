@@ -3,6 +3,13 @@
 // every page shows the latest one that has a date.
 export const releases = [
   {
+    version: 'v0.4.0', title: 'Ideas before projects',
+    items: [
+      'Write documents inside a workspace, even before it has projects: press l, choose A new document and type a title. It opens in your editor, and agents receive it with the other documents of the workspace.',
+      'Adding a file no longer replaces a document with the same name that was written in the workspace by an agent.',
+    ],
+  },
+  {
     version: 'v0.3.2', date: '28 December 2026', title: 'No more freezes',
     items: [
       'The interface no longer freezes when an agent finishes building a knowledge base, and agents, tools and editors opened from Rock Candy receive every key.',

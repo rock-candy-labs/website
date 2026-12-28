@@ -27,7 +27,7 @@ Open the workspace and press `p` to add projects: `enter` adds the selected one,
 ## What to do next
 
 1. Build [the knowledge](../knowledge/) of each project, then the workspace's.
-2. Press `l` to add [documents and links](../documents/).
+2. Press `l` to write or add [documents and links](../documents/). You can do it before there is any project.
 3. Press `e` to write [instructions](../instructions/).
 4. Press `n` to create [a task](../tasks/).
 

@@ -57,7 +57,7 @@ Press `?` on any screen to see its keys. Some appear only when they apply to the
 | `n` | New task. |
 | `a` | New conversation. |
 | `p` | Add a project. In that list, `r` registers a new one. |
-| `l` | Add links, documents or several at once. |
+| `l` | Write a [new document](../documents/#write-a-new-document), or add links, files or several at once. |
 | `t` | Add a tool. |
 | `v` | Preview the agent's context. |
 | `e` | Edit the workspace's instructions. |
