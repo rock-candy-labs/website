@@ -27,8 +27,8 @@ These are also in the data folder, and are never synced:
 
 | Path | What it has |
 |---|---|
-| `local.yaml` | The choices of this machine: where projects are, conversations, the agents you added, the editor for folders, trust and colors. |
-| `tasks/<workspace>/<task>/` | A task's folder: `plan.md` and a worktree for each project. |
+| `local.yaml` | The choices of this machine: where projects are, the tasks that work in a project's own folder, conversations, the agents you added, the editor for folders, trust and colors. |
+| `tasks/<workspace>/<task>/` | A task's folder: `plan.md` and a worktree for each project that has git. |
 | `conversations/` | Copies and notes of named conversations. |
 | `repos/` | Projects that Rock Candy cloned. |
 

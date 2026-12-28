@@ -28,6 +28,10 @@ If yours is not on the list, [add it](../agents/#using-any-agent). If it says `n
 
 A task works in a new worktree, and files that git ignores do not come along. Set a [setup command](../tasks/#where-the-code-goes) in the project to copy them.
 
+## A task has no worktree
+
+The project is not versioned, has no commits, or had none when the task began. The task then [works in the project's folder](../tasks/#in-a-project-without-git). Start git, make the first commit, and new tasks get worktrees.
+
 ## A base says current, but the code changed
 
 The state only knows what was already fetched. Press `f` in the project or workspace to fetch the remotes. Changes that are not on the main branch do not count.
@@ -41,6 +45,7 @@ There is nothing to take yet. From Claude Code, it needs a conversation with at 
 - **A task** with unsaved changes: commit or discard them first.
 - **A workspace** with open tasks: archive them first.
 - **A project** still in use: take it out of its workspaces, and archive the open tasks that have it.
+- **A task** whose folder has a project inside: move the project first.
 
 ## Sync says both machines changed
 

@@ -16,7 +16,8 @@ related: [keys, agents, files]
 
 | Command | What it does |
 |---|---|
-| `project add <folder\|git address> [--name N]` | Registers a repository. A folder of repositories adds them all. |
+| `project add <folder\|git address> [--name N] [--folder]` | Registers a repository, or a folder without git. A folder of repositories adds them all. Inside a repository, it registers the repository; `--folder` registers only the folder. |
+| `project init <project>` | Starts git in a project without it, and commits nothing. |
 | `project list` | Lists the projects. |
 | `project setup <project> <command>` | Sets the command that prepares each new worktree. |
 | `project rename <project> <name>` | Changes the name. |

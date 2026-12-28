@@ -2,7 +2,7 @@
 title: Tasks
 group: Guides
 order: 4
-lead: A task is one piece of work. It gets its own branch in every repository it touches, so tasks never share a working folder.
+lead: A task is one piece of work. It gets its own branch in every repository it touches, so tasks do not share a working folder.
 related: [first-task, agents, instructions]
 ---
 
@@ -48,9 +48,19 @@ Files that git ignores, such as `.env`, do not come along. Set a setup command i
 rock-candy project setup my-project 'cp "$ROCK_CANDY_SOURCE/.env" . && npm install'
 ```
 
+## In a project without git
+
+There is nothing to make a worktree from, so the agent changes the project's own folder. The task shows it as `not versioned`.
+
+- There is no branch, diff, impact check or setup command, and git cannot undo a change.
+- Several tasks change the same files. The task lists the others under Shared folder, and each agent is told about them.
+- Archiving or deleting the task never touches the folder.
+
+Once the project has git and a first commit, new tasks get worktrees. Tasks already open stay in the folder until you archive them. A repository without commits works the same way.
+
 ## Task states
 
-The home screen lists the open tasks of every workspace, the most recently active first. Their state comes from git, and the most urgent project of the task decides it:
+The home screen lists the open tasks of every workspace, the most recently active first. Their state comes from git, so changes in a project without git do not show. The most urgent project of the task decides it:
 
 | State | What it means |
 |---|---|

@@ -8,13 +8,26 @@ related: [knowledge, tasks, documents]
 
 ## Register projects
 
-A project is a git repository. Press `p` on the home screen and type one of these:
+A project is a git repository, or a folder you have not versioned yet. Press `p` on the home screen and type one of these:
 
 - **A repository's folder:** Rock Candy uses it where it is.
 - **A folder with several repositories:** registers them all at once.
+- **A folder without git:** registers the folder, marked as not versioned.
 - **A git address:** clones it into `~/.rock-candy/repos`.
 
 A project is registered once, and can be in several workspaces.
+
+## Projects without git
+
+Use one to try something out before you version it. Rock Candy offers to start git when you register the folder, and you can keep it as it is.
+
+- **Tasks** change the folder directly. See [tasks in a project without git](../tasks/#in-a-project-without-git).
+- **Knowledge** needs git, since a base records the commit it was built from. Agents still get the documentation in the folder.
+- **Another machine or person** cannot clone it. [Sync](../sync/#projects-without-a-git-address) and export say so.
+
+To start git later, open the project and choose Start git. It creates the repository and commits nothing: the first commit is yours. When the project gets a remote, Rock Candy notices by itself.
+
+If the folder is inside a repository, Rock Candy asks whether to register the repository or only the folder. It refuses a folder that contains its own data, or is inside it.
 
 ## Create a workspace
 
@@ -43,7 +56,7 @@ The mouse works too: a click selects, a click on the selected item opens it, and
 
 - **Rename:** press `c` in a workspace or project. Only the name changes: its id, used in commands and folders, stays.
 - **Take a project out of a workspace:** press `d` on it there. It stays registered.
-- **Unregister a project:** press `d` on it on the home screen. It deletes the project's knowledge and keeps the repository. Take it out of its workspaces first.
+- **Unregister a project:** press `d` on it on the home screen. It deletes the project's knowledge and keeps its folder. Take it out of its workspaces first.
 - **Delete a workspace:** press `d` on it. It deletes the workspace's tasks, documents, tools and knowledge, and keeps the repositories. Archive its open tasks first.
 
 ## From the command line

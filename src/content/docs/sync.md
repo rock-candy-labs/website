@@ -42,6 +42,12 @@ Press `s` on the home screen, or run `rock-candy sync`. It sends your changes, r
 
 The branches of your tasks go through each project's own remote, when you push them.
 
+## Projects without a git address
+
+Another machine cannot clone a project that has no remote, or [no git](../workspaces/#projects-without-git). Sync names them on both sides, and sends the rest. To use one there, copy its folder and register it with the same name.
+
+If the project gets a remote later, the next sync sends its address.
+
 ## Leave something out
 
 Add rules to `~/.rock-candy/ignore`, in the `.gitignore` format:

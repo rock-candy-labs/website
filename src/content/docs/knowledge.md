@@ -26,6 +26,7 @@ It reads a temporary copy of the main branch, so work in progress never gets in.
 | State | What it means |
 |---|---|
 | <span class="rc-state" data-state="empty">not built</span> | There is no base yet. |
+| needs git | The project is [not versioned](../workspaces/#projects-without-git), so it cannot have a base yet. |
 | <span class="rc-state" data-state="current">current</span> | It matches the main branch. |
 | <span class="rc-state" data-state="outdated">outdated</span> | The code moved on: it says by how many commits. For a workspace, it names the projects whose base changed, or that came in or left. |
 
