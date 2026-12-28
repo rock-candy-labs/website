@@ -3,6 +3,12 @@
 // every page shows the latest one that has a date.
 export const releases = [
   {
+    version: 'v0.4.0', title: 'Folders in your editor',
+    items: [
+      'Press i in a project, workspace or task to open its folder in Cursor, VS Code, Zed, Windsurf, VSCodium, Sublime Text or any other graphical editor. Rock Candy asks which one the first time, and I changes it.',
+    ],
+  },
+  {
     version: 'v0.3.2', date: '28 December 2026', title: 'No more freezes',
     items: [
       'The interface no longer freezes when an agent finishes building a knowledge base, and agents, tools and editors opened from Rock Candy receive every key.',

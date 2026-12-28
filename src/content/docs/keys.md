@@ -64,6 +64,8 @@ Press `?` on any screen to see its keys. Some appear only when they apply to the
 | `o` | Documentation folders. |
 | `h` | Archived tasks. |
 | `f` | Fetch the projects' remotes. |
+| `i` | Open the documents folder in [your graphical editor](../documents/#open-folders-in-an-editor). |
+| `I` | Choose the editor for folders. |
 | `c` | Rename. |
 | `x` | Export, to share. |
 
@@ -97,6 +99,8 @@ These work on a conversation, on the home screen or in a workspace.
 | `p` | Add a project. |
 | `c` | Edit the title and description. |
 | `r` | Refresh. |
+| `i` | Open the task's folder in [your graphical editor](../documents/#open-folders-in-an-editor). |
+| `I` | Choose the editor for folders. |
 | `x` | Archive. |
 
 ## Project and knowledge
@@ -105,8 +109,21 @@ These work on a conversation, on the home screen or in a workspace.
 |---|---|
 | `f` in a project | Fetch its remote. |
 | `c` in a project | Rename it. |
+| `i` in a project | Open its folder in [your graphical editor](../documents/#open-folders-in-an-editor). |
+| `I` in a project | Choose the editor for folders. |
 | `u` in a knowledge base | Update it. |
 | `e` in a knowledge base | Edit the selected file. |
+
+## Editors for folders
+
+`I` in a project, workspace or task opens this list.
+
+| Key | What it does |
+|---|---|
+| `enter` | Use the editor, or give the command of one that was not found. |
+| `n` | Add an editor. |
+| `e` | Edit an editor you added. |
+| `d` | Take an editor you added off the list. The program stays. |
 
 ## Learning
 
