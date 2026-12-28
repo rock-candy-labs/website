@@ -3,15 +3,16 @@
 // every page shows the latest one that has a date.
 export const releases = [
   {
-    version: 'v0.4.0', title: 'Ideas before projects',
+    version: 'v0.4.0', date: '28 December 2026', title: 'From an idea to a project',
     items: [
       'Write documents inside a workspace, even before it has projects: press l, choose A new document and type a title. It opens in your editor, and agents receive it with the other documents of the workspace.',
-      'Adding a file no longer replaces a document with the same name that was written in the workspace by an agent.',
+      'Agents can propose a project that does not exist yet, with a name and the reason. It waits under Needs you, and you choose the folder to create it in. Nothing is created before you approve it. In the terminal, use rock-candy inbox approve with --in.',
       'Register a folder without git, to try something out before versioning it. Tasks work directly in the folder, and the task lists the others that change the same files. Start git whenever you want, in the project or with rock-candy project init: after your first commit, new tasks get worktrees.',
       'A folder inside a repository no longer registers the whole repository without asking. On the command line, project add --folder registers only the folder.',
       'A project that gets a remote after it was registered is noticed, and sync names the projects that another machine cannot clone.',
       'A task in a repository without commits works in its folder, instead of failing.',
       'Press i in a project, workspace or task to open its folder in Cursor, VS Code, Zed, Windsurf, VSCodium, Sublime Text or any other graphical editor. Rock Candy asks which one the first time, and I changes it.',
+      'Adding a file no longer replaces a document with the same name that was written in the workspace by an agent.',
     ],
   },
   {

@@ -53,3 +53,5 @@ Bases stay small on purpose: up to 4,000 bytes in `index.md` and 8,000 in each o
 ## When a repository is missing
 
 If the code depends on a repository the workspace does not have, the agent suggests it, with where it saw the dependency. The suggestion waits under Needs you. Accepting it clones and registers the repository if needed, and adds it to the workspace.
+
+An agent can also propose [a project that does not exist yet](../workspaces/#projects-an-agent-proposes).

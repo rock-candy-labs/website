@@ -2,7 +2,7 @@
 title: Documents and links
 group: Guides
 order: 8
-lead: Give agents your documents, and read them without leaving the terminal.
+lead: Write documents or add the ones you have, give them to agents, and read them without leaving the terminal.
 related: [workspaces, knowledge, files]
 ---
 
@@ -65,9 +65,9 @@ This is the editor for files. The one for folders is chosen apart.
 
 Press `i` to open a folder in a graphical editor, such as Cursor, VS Code or Zed:
 
-- **In a project:** its repository.
+- **In a project:** its folder.
 - **In a workspace:** its `docs` folder. Mind [which copy to edit](#which-copy-to-edit).
-- **In a task:** the task's folder, with `plan.md` and a worktree for each project. It exists once an agent opened the task.
+- **In a task:** the task's folder, with `plan.md` and a worktree for each project that has git. It exists once an agent opened the task.
 
 The first time, Rock Candy asks which editor to use. Press `I` to choose another later. The choice stays on this machine.
 

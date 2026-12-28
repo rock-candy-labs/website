@@ -37,6 +37,8 @@ A conversation is a named session without a task, to ask questions and plan. Pre
 
 Claude Code, Codex and Grok Build go back to their own conversation. The others start again from the notes they kept. The list stays on this machine.
 
+If the conversation leads to a new project, the agent can [propose it](../workspaces/#projects-an-agent-proposes), and you decide whether to create it.
+
 ## Using any agent
 
 Rock Candy knows how to open these agents. Install one and it shows up:

@@ -21,9 +21,10 @@ related: [keys, agents, files]
 | `project list` | Lists the projects. |
 | `project setup <project> <command>` | Sets the command that prepares each new worktree. |
 | `project rename <project> <name>` | Changes the name. |
-| `project remove <project>` | Unregisters a project that nothing uses, and deletes its knowledge. Asks first, and keeps the repository folder. |
+| `project remove <project>` | Unregisters a project that nothing uses, and deletes its knowledge. Asks first, and keeps its folder. |
 | `project fetch [<project>...]` | Updates what the remotes have. |
 | `project suggest <git address> --workspace W --why TEXT [--from F]` | Used by agents, to suggest a repository. |
+| `project suggest --new <name> --workspace W --why TEXT [--from F]` | Used by agents, to [propose a project](../workspaces/#projects-an-agent-proposes) that does not exist yet. |
 
 ```sh
 rock-candy project add ~/code/library
@@ -117,7 +118,7 @@ rock-candy tool list --workspace library
 | `knowledge finish <scope> [--commit C]` | Used by the agent, when the base is written. |
 | `learn <sentence> --scope <scope> [--from F]` | Suggests a learning. |
 | `inbox list` | Lists what waits for you. |
-| `inbox approve <id> [--scope <scope>] [--name N]` | Approves a learning or a suggested project. |
+| `inbox approve <id> [--scope <scope>] [--name N] [--in <folder>]` | Approves a learning or a suggested project. A new project needs `--in`, the folder to create it in. |
 | `inbox discard <id>` | Discards it. |
 
 ```sh

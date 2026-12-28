@@ -2,7 +2,7 @@
 title: Workspaces and projects
 group: Guides
 order: 1
-lead: Register repositories, and group the ones of one product in a workspace.
+lead: Register repositories and folders, or let an agent propose a project, and group the ones of one product in a workspace.
 related: [knowledge, tasks, documents]
 ---
 
@@ -28,6 +28,23 @@ Use one to try something out before you version it. Rock Candy offers to start g
 To start git later, open the project and choose Start git. It creates the repository and commits nothing: the first commit is yours. When the project gets a remote, Rock Candy notices by itself.
 
 If the folder is inside a repository, Rock Candy asks whether to register the repository or only the folder. It refuses a folder that contains its own data, or is inside it.
+
+## Projects an agent proposes
+
+A conversation can lead to a project that does not exist yet. The agent proposes it, with a name and the reason, and it waits on the home screen, under Needs you. Nothing is created until you approve it.
+
+1. Press `enter` on the proposal to read the reason, then choose **Create in** your workspace.
+2. Change the name if you want, and type the folder to create it in. `Payments API` in `~/code` becomes `~/code/payments-api`.
+3. Check the path that Rock Candy shows, and choose **Create it**.
+
+The new folder is empty and [without git](#projects-without-git), and the project joins the workspace. Rock Candy then offers to start git. If the folder already exists, it is used only when it is empty.
+
+To refuse a proposal, choose **Discard**. In the terminal, find its id and approve it with the folder:
+
+```sh
+rock-candy inbox list
+rock-candy inbox approve <id> --in ~/code
+```
 
 ## Create a workspace
 
