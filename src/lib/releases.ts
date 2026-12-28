@@ -7,6 +7,7 @@ export const releases = [
     items: [
       'Write documents inside a workspace, even before it has projects: press l, choose A new document and type a title. It opens in your editor, and agents receive it with the other documents of the workspace.',
       'Adding a file no longer replaces a document with the same name that was written in the workspace by an agent.',
+      'Press i in a project, workspace or task to open its folder in Cursor, VS Code, Zed, Windsurf, VSCodium, Sublime Text or any other graphical editor. Rock Candy asks which one the first time, and I changes it.',
     ],
   },
   {

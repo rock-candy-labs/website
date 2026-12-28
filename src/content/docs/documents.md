@@ -58,3 +58,23 @@ A graphical editor needs to wait for the file to close:
 ```sh
 export ROCK_CANDY_EDITOR="code --wait"
 ```
+
+This is the editor for files. The one for folders is chosen apart.
+
+## Open folders in an editor
+
+Press `i` to open a folder in a graphical editor, such as Cursor, VS Code or Zed:
+
+- **In a project:** its repository.
+- **In a workspace:** its `docs` folder. Mind [which copy to edit](#which-copy-to-edit).
+- **In a task:** the task's folder, with `plan.md` and a worktree for each project. It exists once an agent opened the task.
+
+The first time, Rock Candy asks which editor to use. Press `I` to choose another later. The choice stays on this machine.
+
+Rock Candy looks for Cursor, VS Code, Zed, Windsurf, VSCodium and Sublime Text. If yours was not found, press `enter` on it and give its command. Press `n` to add any other:
+
+```sh
+my-editor --new-window {dir}
+```
+
+`{dir}` is where the folder goes. Without it, the folder goes at the end. No shell runs the command, so variables and pipes do not work in it.
