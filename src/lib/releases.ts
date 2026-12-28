@@ -3,6 +3,13 @@
 // every page shows the latest one that has a date.
 export const releases = [
   {
+    version: 'v0.3.2', date: '28 December 2026', title: 'No more freezes',
+    items: [
+      'The interface no longer freezes when an agent finishes building a knowledge base, and agents, tools and editors opened from Rock Candy receive every key.',
+      'An agent that ends badly while building a base, or when opened by a tool, no longer leaves the terminal with the mouse and keyboard modes on.',
+    ],
+  },
+  {
     version: 'v0.3.1', date: '27 December 2026', title: 'Safer exports',
     items: [
       'An exported workspace no longer has the setup commands of its projects. Files exported with earlier versions may have them, so check those for passwords before you share them.',
